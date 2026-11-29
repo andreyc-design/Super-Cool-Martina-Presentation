@@ -1,5 +1,5 @@
-import {KissPageContent} from "@/features/kiss/KissPage";
+import { KissPageContent } from "@/features/kiss/KissPage";
 
 export default function KissPage() {
-    return <KissPageContent/>
-};
+  return <KissPageContent />;
+}

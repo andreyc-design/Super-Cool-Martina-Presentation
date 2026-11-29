@@ -1,3 +1,5 @@
-export default function SolidPage() {
-    return <div></div>
+import { SolidPage } from "@/features/solid/SolidPage";
+
+export default function Page() {
+  return <SolidPage />;
 }

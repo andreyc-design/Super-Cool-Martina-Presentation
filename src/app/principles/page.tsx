@@ -1,3 +1,5 @@
-export default function PrinciplesPage () {
-    return <div></div>
+import CorePrinciples from "@/features/principles/CorePrinciples";
+
+export default function PrinciplesPage() {
+  return <CorePrinciples />;
 }
