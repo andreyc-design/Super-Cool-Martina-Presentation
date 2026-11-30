@@ -15,9 +15,6 @@ export default function CorePrinciples() {
               Core principles
             </h2>
 
-            <p className="mt-4 text-[15px] text-[#8795a5]">
-              The mental models that make complex software feel simple.
-            </p>
           </div>
         </div>
 

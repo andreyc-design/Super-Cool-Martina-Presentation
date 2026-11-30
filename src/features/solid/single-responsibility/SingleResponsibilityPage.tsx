@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CodeBlock } from "@/shared/components/CodeBlock";
 import { PrincipleSection } from "@/shared/PrincipleSection";
 import { srpExamples } from "@/features/solid/single-responsibility/src.examples";
+import { ArrowLeft } from  "lucide-react";
+import {PrincipleNavigation} from "@/shared/components/PrincipleNavigation";
 
 export default function SRPPage() {
   return (
@@ -16,7 +18,7 @@ export default function SRPPage() {
           </h1>
 
           <p className="mt-6 text-xl font-medium text-zinc-200 sm:text-2xl">
-            A module should have one clear responsibility.
+            Модуль повинен мати одну чітко визначену відповідальність
           </p>
 
           <p className="mt-6 max-w-3xl text-sm leading-7 text-zinc-400 sm:text-base">
@@ -29,7 +31,7 @@ export default function SRPPage() {
         {/* 01 — THE PROBLEM */}
         <PrincipleSection
           number="01"
-          label="THE PROBLEM"
+          label="ПРОБЛЕМА"
           title="Коли один компонент відповідає за забагато речей"
           description="Наприклад, у React я можу створити компонент UserProfile, який одночасно отримує дані користувача з API, обробляє їх, відповідає за редагування та збереження інформації, а також відображає її на сторінці. У такому випадку компонент бере на себе забагато обов'язків."
         >
@@ -54,7 +56,7 @@ export default function SRPPage() {
         {/* 02 — THE SOLUTION */}
         <PrincipleSection
           number="02"
-          label="THE SOLUTION"
+          label="РІШЕННЯ"
           title="Розділяємо логіку за відповідальностями"
           description="Я б розділила цю логіку, винісши роботу із запитами в окремий хук, а компонент залишила відповідальним за UI. Таким чином, кожна частина матиме чіткіше визначену роль."
         >
@@ -147,7 +149,7 @@ export default function SRPPage() {
         {/* 04 — TAKEAWAY */}
         <PrincipleSection
           number="04"
-          label="MY TAKEAWAY"
+          label="МІЙ ВИСНОВОК"
           title="Зрозуміла структура важливіша за мінімальну кількість рядків"
           description="Для мене важливо розуміти, що DRY спрямований на усунення дублювання однієї й тієї самої логіки, а SRP — на правильне розмежування відповідальностей."
         >
@@ -161,21 +163,9 @@ export default function SRPPage() {
         </PrincipleSection>
 
         {/* NAVIGATION */}
-        <footer className="mt-16 flex items-center justify-between border-t border-[#ffffff18] pt-8">
-          <Link
-            href="/principles"
-            className="text-sm text-zinc-500 transition hover:text-white"
-          >
-            ← Усі принципи
-          </Link>
-
-          <Link
-            href="/solid/open-closed"
-            className="text-sm text-zinc-300 transition hover:text-[#e879d5]"
-          >
-            Next: Open/Closed
-          </Link>
-        </footer>
+        <PrincipleNavigation
+            next={{ label: "Open/Closed", href: "/solid/open-closed" }}
+        />
       </div>
     </main>
   );

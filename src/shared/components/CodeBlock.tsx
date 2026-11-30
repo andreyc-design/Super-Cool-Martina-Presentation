@@ -61,7 +61,7 @@ export async function CodeBlock({
   branch = "main",
   status = "synced",
 }: CodeBlockProps) {
-  "use cache";
+
 
   const trimmedCode = code.trim();
   const lines = trimmedCode.split("\n");

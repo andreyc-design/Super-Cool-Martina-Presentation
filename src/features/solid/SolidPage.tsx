@@ -50,8 +50,7 @@ export function SolidPage() {
           </h1>
 
           <p className="mt-8 text-lg text-[#c3cbd6] sm:text-2xl">
-            Five practical guidelines for writing flexible, maintainable and
-            scalable software.
+            П’ять практичних рекомендацій для написання гнучкого, зручного в підтримці та масштабованого програмного забезпечення.
           </p>
         </header>
 
@@ -110,39 +109,37 @@ export function SolidPage() {
           className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
         >
           {principles.map((principle, index) => (
-            <article
-              key={principle.letter}
-              className={`group flex min-h-[300px] flex-col rounded-xl border bg-[#12171b] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#70476f] ${
-                index === 0 ? "border-[#49336f]" : "border-[#292f37]"
-              }`}
-            >
-              <span className="text-5xl font-semibold leading-none text-[#e98add]">
-                {principle.letter}
-              </span>
-
-              <h2 className="mt-7 text-lg font-medium leading-6 text-white">
-                {principle.name}
-              </h2>
-
-              <p className="mt-3 text-sm leading-5 text-[#929ba9]">
-                {principle.description}
-              </p>
-
-              <div className="mt-auto pt-5">
-                <div className="mb-5 border-t border-[#252b32]" />
-
-                <Link
+              <Link
+                  key={principle.letter}
                   href={`/solid/${principle.slug}`}
-                  className="inline-flex items-center gap-2 text-sm text-[#e8ebf0] transition group-hover:text-[#e98add]"
-                >
-                  Learn more
-                  <ArrowRight
-                    size={16}
-                    className="transition group-hover:translate-x-1"
-                  />
-                </Link>
-              </div>
-            </article>
+                  className={`group flex min-h-[300px] flex-col rounded-xl border bg-[#12171b] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#70476f] ${
+                      index === 0 ? "border-[#49336f]" : "border-[#292f37]"
+                  }`}
+              >
+    <span className="text-5xl font-semibold leading-none text-[#e98add]">
+      {principle.letter}
+    </span>
+
+                <h2 className="mt-7 text-lg font-medium leading-6 text-white">
+                  {principle.name}
+                </h2>
+
+                <p className="mt-3 text-sm leading-5 text-[#929ba9]">
+                  {principle.description}
+                </p>
+
+                <div className="mt-auto pt-5">
+                  <div className="mb-5 border-t border-[#252b32]" />
+
+                  <span className="inline-flex items-center gap-2 text-sm text-[#e8ebf0] transition group-hover:text-[#e98add]">
+        Learn more
+        <ArrowRight
+            size={16}
+            className="transition group-hover:translate-x-1"
+        />
+      </span>
+                </div>
+              </Link>
           ))}
         </section>
 

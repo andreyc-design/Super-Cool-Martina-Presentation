@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CodeBlock } from "@/shared/components/CodeBlock";
 import { PrincipleSection } from "@/shared/PrincipleSection";
 import { ocpExamples } from "@/features/solid/open-closed/ocp.examples";
+import { PrincipleNavigation } from "@/shared/components/PrincipleNavigation";
 
 export default function OpenClosedPageContent() {
   return (
@@ -17,8 +18,7 @@ export default function OpenClosedPageContent() {
         </h1>
 
         <p className="max-w-3xl text-lg leading-8 text-white/55">
-          Software entities should be open for extension, but closed for
-          modification.
+          Програмні сутності мають бути відкритими для розширення, але закритими для модифікації.
         </p>
 
         <div className="mt-8 max-w-3xl space-y-4 text-base leading-8 text-white/70">
@@ -48,8 +48,8 @@ export default function OpenClosedPageContent() {
         {/* 01 — The Problem */}
         <PrincipleSection
           number="01"
-          label="THE PROBLEM"
-          title="When every new case requires changing existing code"
+          label="ПРОБЛЕМА"
+          title="Коли кожен новий випадок вимагає змінювати наявний код."
           description="Уявімо, що я створюю компонент OrderStatus, який відображає повідомлення залежно від статусу замовлення. Спочатку у мене є лише три статуси, але згодом з'являються нові. Якщо реалізувати логіку через switch, кожного разу доведеться доповнювати сам компонент."
         >
           <CodeBlock
@@ -58,7 +58,7 @@ export default function OpenClosedPageContent() {
           />
 
           <div className="mt-6 rounded-xl border border-red-400/15 bg-red-400/[0.04] p-5">
-            <p className="mb-2 text-sm font-medium text-red-300">THE PROBLEM</p>
+            <p className="mb-2 text-sm font-medium text-red-300">ПРОБЛЕМА</p>
             <p className="text-sm leading-7 text-white/60">
               Щоразу, коли додається новий статус, потрібно змінювати тип
               OrderStatus і доповнювати switch у компоненті. Зі збільшенням
@@ -70,8 +70,8 @@ export default function OpenClosedPageContent() {
         {/* 02 — The Solution */}
         <PrincipleSection
           number="02"
-          label="THE SOLUTION"
-          title="Separate configuration from component logic"
+          label="РІШЕННЯ"
+          title="Відокремлюйте конфігурацію від логіки компонента"
           description="Щоб застосувати OCP, я можу винести повідомлення для кожного статусу в окремий об'єкт, а компонент залишити відповідальним лише за їх відображення. Таким чином, перелік повідомлень і логіка компонента будуть відокремлені один від одного."
         >
           <CodeBlock
@@ -87,7 +87,7 @@ export default function OpenClosedPageContent() {
 
           <div className="mt-6 rounded-xl border border-green-400/15 bg-green-400/[0.04] p-5">
             <p className="mb-2 text-sm font-medium text-green-300">
-              THE RESULT
+              РЕЗУЛЬТАТ
             </p>
             <p className="text-sm leading-7 text-white/60">
               Компонент більше не містить умов для кожного окремого статусу. Він
@@ -100,8 +100,8 @@ export default function OpenClosedPageContent() {
         {/* 03 — Adding New Functionality */}
         <PrincipleSection
           number="03"
-          label="ADDING NEW FUNCTIONALITY"
-          title="Extend without modifying"
+          label="ДОДАВАННЯ НОВОЇ ФУНКЦІОНАЛЬНОСТІ"
+          title="Розширюйте функціональність без змін наявного коду."
           description="Тепер уявімо, що бізнес-логіка змінюється і з'являється новий статус refunded. Щоб додати його, мені достатньо розширити тип OrderStatus і додати нове повідомлення в об'єкт. Сам компонент при цьому змінювати не потрібно."
         >
           <CodeBlock
@@ -120,8 +120,8 @@ export default function OpenClosedPageContent() {
         {/* 04 — My Takeaway */}
         <PrincipleSection
           number="04"
-          label="MY TAKEAWAY"
-          title="Think about future extensions"
+          label="МІЙ ВИСНОВОК"
+          title="Продумуйте можливості майбутнього розширення."
         >
           <p className="max-w-3xl leading-8 text-white/65">
             Для мене OCP — це вміння організувати код так, щоб додавання нової
@@ -138,28 +138,18 @@ export default function OpenClosedPageContent() {
 
           <div className="mt-8 border-t border-white/10 pt-6">
             <p className="text-sm font-medium text-[#e879d5]">
-              OPEN FOR EXTENSION. CLOSED FOR MODIFICATION.
+              ВІДКРИТИЙ ДЛЯ РОЗШИРЕННЯ. ЗАКРИТИЙ ДЛЯ МОДИФІКАЦІЇ.
             </p>
           </div>
         </PrincipleSection>
       </div>
 
       {/* Navigation Footer (як на сторінці SRP) */}
-      <footer className="mt-16 flex items-center justify-between border-t border-white/10 pt-8">
-        <Link
-          href="/solid/single-responsibility"
-          className="text-sm text-zinc-500 transition hover:text-white"
-        >
-          ← Prev: SRP
-        </Link>
 
-        <Link
-          href="/solid/liskov-substitution"
-          className="text-sm text-zinc-300 transition hover:text-[#e879d5]"
-        >
-          Next: LSP →
-        </Link>
-      </footer>
+      <PrincipleNavigation
+          prev={{ label: "SPR", href: "/solid/single-responsibility" }}
+          next={{ label: "LSP", href: "/solid/liskov-substitution" }}
+      />
     </main>
   );
 }

@@ -1,73 +1,111 @@
 export const ispExamples = {
-  component: `interface MagicalItem {
-  castSpell(): void;
-  fly(): void;
-  heal(): void;
+  badInterface: `interface User {
+  viewContent(): void;
+  comment(): void;
+  deleteComments(): void;
+  manageUsers(): void;
+  manageSettings(): void;
 }
 
-class Wand implements MagicalItem {
-  castSpell() {
-    console.log('Wand casts a spell');
+class RegularUser implements User {
+  viewContent() {}
+  comment() {}
+
+  deleteComments() {
+    throw new Error("Not allowed");
   }
 
-  fly() {
-    // Not needed
+  manageUsers() {
+    throw new Error("Not allowed");
   }
 
-  heal() {
-    // Not needed
-  }
-}
-
-class Broom implements MagicalItem {
-  castSpell() {
-    // Not needed
-  }
-
-  fly() {
-    console.log('Broom flies');
-  }
-
-  heal() {
-    // Not needed
+  manageSettings() {
+    throw new Error("Not allowed");
   }
 }`,
 
-  interfaces: `interface SpellCaster {
-  castSpell(): void;
+  interfaces: `interface ContentViewer {
+  viewContent(): void;
 }
 
-interface FlyingItem {
-  fly(): void;
+interface Commenter {
+  comment(): void;
 }
 
-interface HealingItem {
-  heal(): void;
+interface CommentModerator {
+  deleteComments(): void;
+}
+
+interface UserManager {
+  manageUsers(): void;
+}
+
+interface SettingsManager {
+  manageSettings(): void;
 }`,
 
-  goodComponent: `class Wand implements SpellCaster {
-  castSpell() {
-    console.log('Wand casts a spell');
+  implementations: `class RegularUser implements ContentViewer, Commenter {
+  viewContent() {
+    console.log("Viewing content");
+  }
+
+  comment() {
+    console.log("Adding comment");
   }
 }
 
-class Broom implements FlyingItem {
-  fly() {
-    console.log('Broom flies');
+class Moderator implements ContentViewer, Commenter, CommentModerator {
+  viewContent() {
+    console.log("Viewing content");
+  }
+
+  comment() {
+    console.log("Adding comment");
+  }
+
+  deleteComments() {
+    console.log("Deleting comments");
   }
 }
 
-class Potion implements HealingItem {
-  heal() {
-    console.log('Potion heals');
+class Admin
+  implements
+    ContentViewer,
+    Commenter,
+    CommentModerator,
+    UserManager,
+    SettingsManager
+{
+  viewContent() {
+    console.log("Viewing content");
+  }
+
+  comment() {
+    console.log("Adding comment");
+  }
+
+  deleteComments() {
+    console.log("Deleting comments");
+  }
+
+  manageUsers() {
+    console.log("Managing users");
+  }
+
+  manageSettings() {
+    console.log("Managing settings");
   }
 }`,
 
-  usage: `const wand = new Wand();
-const broom = new Broom();
-const potion = new Potion();
+  usage: `const regularUser = new RegularUser();
+const moderator = new Moderator();
+const admin = new Admin();
 
-wand.castSpell(); // Wand casts a spell
-broom.fly();      // Broom flies
-potion.heal();    // Potion heals`,
+regularUser.viewContent();
+regularUser.comment();
+
+moderator.deleteComments();
+
+admin.manageUsers();
+admin.manageSettings();`,
 };

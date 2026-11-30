@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/shared/components/CodeBlock";
 import { lspExamples } from "@/features/solid/liskov-substitution/lsp.examples";
 import {PrincipleSection} from "@/shared/PrincipleSection";
+import {PrincipleNavigation} from "@/shared/components/PrincipleNavigation";
 
 
 export default function LiskovSubstitution() {
@@ -17,8 +18,7 @@ export default function LiskovSubstitution() {
         </h1>
 
         <p className="max-w-3xl text-lg leading-8 text-white/55">
-          Objects of a superclass should be replaceable with objects of its
-          subclasses without breaking the application.
+          Об’єкти суперкласу мають бути взаємозамінними з об’єктами його підкласів без порушення роботи застосунку.
         </p>
 
         <div className="mt-8 max-w-3xl space-y-4 text-base leading-8 text-white/70">
@@ -49,7 +49,7 @@ export default function LiskovSubstitution() {
 
       <div className="space-y-8">
         {/* 01 — The Problem */}
-        <PrincipleSection number="01" label="THE PROBLEM">
+        <PrincipleSection number="01" label="ПРОБЛЕМА">
           <h2 className="mb-4 text-2xl font-semibold text-white md:text-3xl">
             When inheritance breaks expected behavior
           </h2>
@@ -74,7 +74,7 @@ export default function LiskovSubstitution() {
           </p>
 
           <p className="mb-3 text-sm font-medium text-white/80">
-            What happens when we use them?
+            Що відбувається під час їх використання?
           </p>
 
           <CodeBlock code={lspExamples.usage} lang="typescript" filename={""} />
@@ -94,7 +94,7 @@ export default function LiskovSubstitution() {
         {/* 02 — The Solution */}
         <PrincipleSection number="02" label="THE SOLUTION">
           <h2 className="mb-4 text-2xl font-semibold text-white md:text-3xl">
-            Separate shared behavior from specific abilities
+            Відокремлюйте спільну поведінку від специфічних можливостей.
           </h2>
 
           <p className="mb-7 max-w-3xl leading-8 text-white/60">
@@ -105,7 +105,7 @@ export default function LiskovSubstitution() {
           </p>
 
           <p className="mb-3 text-sm font-medium text-white/80">
-            Define separate contracts
+            Визначайте окремі контракти.
           </p>
 
           <CodeBlock
@@ -121,7 +121,7 @@ export default function LiskovSubstitution() {
           </p>
 
           <p className="mb-3 text-sm font-medium text-white/80">
-            Implement only the required behavior
+            Реалізовуйте лише необхідну поведінку.
           </p>
 
           <CodeBlock
@@ -132,7 +132,7 @@ export default function LiskovSubstitution() {
 
           <div className="mt-6 rounded-xl border border-green-400/15 bg-green-400/[0.04] p-5">
             <p className="mb-2 text-sm font-medium text-green-300">
-              THE RESULT
+              РЕЗУЛЬТАТ
             </p>
 
             <p className="text-sm leading-7 text-white/60">
@@ -144,7 +144,7 @@ export default function LiskovSubstitution() {
         </PrincipleSection>
 
         {/* 03 — Using the Contracts */}
-        <PrincipleSection number="03" label="USING THE CONTRACTS">
+        <PrincipleSection number="03" label="ВИКОРИСТАННЯ КОНТРАКТІВ.">
           <h2 className="mb-4 text-2xl font-semibold text-white md:text-3xl">
             Work with objects according to their capabilities
           </h2>
@@ -164,7 +164,7 @@ export default function LiskovSubstitution() {
 
           <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-5">
             <p className="mb-3 text-sm font-medium text-white/80">
-              WHAT CHANGED?
+              ЩО ЗМІНИЛОСЯ?
             </p>
 
             <ul className="space-y-3 text-sm leading-7 text-white/60">
@@ -194,9 +194,9 @@ export default function LiskovSubstitution() {
         </PrincipleSection>
 
         {/* 04 — My Takeaway */}
-        <PrincipleSection number="04" label="MY TAKEAWAY">
+        <PrincipleSection number="04" label="МІЙ ВИСНОВОК">
           <h2 className="mb-4 text-2xl font-semibold text-white md:text-3xl">
-            A type should guarantee expected behavior
+            Тип має гарантувати очікувану поведінку.
           </h2>
 
           <p className="max-w-3xl leading-8 text-white/65">
@@ -214,10 +214,14 @@ export default function LiskovSubstitution() {
 
           <div className="mt-8 border-t border-white/10 pt-6">
             <p className="text-sm font-medium text-[#e879d5]">
-              SUBTYPES SHOULD BE REPLACEABLE WITHOUT BREAKING BEHAVIOR.
+              Підтипи мають бути взаємозамінними без порушення очікуваної поведінки.
             </p>
           </div>
         </PrincipleSection>
+        <PrincipleNavigation
+            prev={{ label: "Open/Closed", href: "/solid/open-closed" }}
+            next={{ label: "Interfaced Segregation", href: "/solid/interface-segregation" }}
+        />
       </div>
     </main>
   );

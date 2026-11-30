@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/shared/components/CodeBlock";
 import { dipExamples } from "@/features/solid/dependency-inversion/dipExamples";
 import {PrincipleSection} from "@/shared/PrincipleSection";
+import {PrincipleNavigation} from "@/shared/components/PrincipleNavigation";
 
 
 export default function DependencyInversionContent() {
@@ -318,6 +319,9 @@ export default function DependencyInversionContent() {
             </p>
           </div>
         </PrincipleSection>
+        <PrincipleNavigation
+            prev={{ label: "Interfaced Segregation", href: "/solid/interface-segregation" }}
+        />
       </div>
     </main>
   );
